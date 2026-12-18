@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#091427">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="两位旅人，一台手机。一起举灯、唤醒草木，踏上星辰大陆的四段旅途。">
+<title>双星旅人 · TwinStars</title>
+<link rel="icon" href="./index.icon.png">
+<link rel="apple-touch-icon" href="./index.apple-touch-icon.png">
+<link rel="stylesheet" href="./play.css">
+</head>
+<body data-mode="loading">
+<canvas id="canvas" tabindex="0" aria-label="双星旅人游戏画面"></canvas>
+<section id="inputs" aria-label="双人控制">
+<div id="seats"></div>
+<button id="pause" aria-label="暂停"></button>
+</section>
+<button id="full" aria-label="切换全屏" hidden><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+<section id="loading" class="sheet">
+<div class="box">
+<img src="index.icon.png" alt="" width="78">
+<h1>双星旅人</h1><div class="brand">TWINSTARS</div>
+<div class="rail"><span></span></div>
+<div id="status" role="status">正在唤醒星辰…</div>
+<button id="retry" hidden>重新加载</button></div></section>
+<section id="rotate" class="sheet">
+<div class="box">
+<img src="index.icon.png" alt="" width="86">
+<h1>双星旅人</h1><div class="brand">TWINSTARS</div>
+<svg width="110" height="78" viewBox="0 0 110 78" fill="none" stroke="#f5ce82" stroke-width="2.6"><rect x="14" y="23" width="82" height="42" rx="8"/><path d="M87 37v14M29 14q27-21 53 0l-10-1m10 1-3-10"/><circle fill="#efc985" cx="38" cy="45" r="6"/><circle fill="#77d6ac" stroke="#77d6ac" cx="69" cy="45" r="6"/></svg>
+<h2>请横过手机</h2>
+<p>两人各用一侧，一起踏上旅途</p>
+<div id="portraitStatus" role="status"></div>
+</div></section>
+<noscript>请在浏览器中启用 JavaScript。</noscript>
+<script src="./index.js"></script><script src="./pads.js"></script><script src="./play.js"></script>
+</body>
+</html>
