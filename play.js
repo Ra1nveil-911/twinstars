@@ -10,7 +10,7 @@
   }
   let task;
   size();window.addEventListener("resize",()=>{clearTimeout(task);task=setTimeout(size,95)});
-  const config={args:[],canvasResizePolicy:0,executable:"index",canvas,focusCanvas:true,gdextensionLibs:[],persistentPaths:["/userfs"],fileSizes:{"index.wasm":39514754,"index.pck":2758904}};
+  const config={args:[],canvasResizePolicy:0,executable:"index",canvas,focusCanvas:true,gdextensionLibs:[],persistentPaths:["/userfs"],fileSizes:{"index.wasm":39514754,"index.pck":2759000}};
   function message(txt){status.textContent=portrait.textContent=txt}
   function failed(e){
     console.error(e);loading.hidden=false;
@@ -27,7 +27,16 @@
     if(url.origin!==location.origin||!url.pathname.endsWith("/index.wasm"))return native(input,opts);
     let reply=await native("./engine.bin",opts);
     if(!reply.ok)return reply;
-    const data=reply.body.pipeThrough(new DecompressionStream("gzip"));
+    let data;
+    if(typeof DecompressionStream==="function" && reply.body && typeof reply.body.pipeThrough==="function"){
+      data=reply.body.pipeThrough(new DecompressionStream("gzip"));
+    } else {
+      const lib=document.createElement("script");
+      const loaded=new Promise((resolve,reject)=>{lib.onload=resolve;lib.onerror=reject;});
+      lib.src="./unzip.js";document.head.append(lib);
+      const [blob]=await Promise.all([reply.arrayBuffer(),loaded]);
+      data=window.fflate.gunzipSync(new Uint8Array(blob));
+    }
     return new Response(data,{headers:{"Content-Type":"application/wasm","Content-Length":"39514754"}});
   };
   const engine=new Engine(config);
